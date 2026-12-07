@@ -1,0 +1,32 @@
+# Second-Stage CTC Output-Layer Calibration Configuration (Paper Section III-A)
+
+seed: 42
+epochs: 30
+batch_tokens: 450
+
+# Optimizer & WarmupLR schedule
+lr: 5.0e-6
+warmup_start_lr: 5.0e-8
+warmup_steps: 100
+weight_decay: 1.0e-2
+grad_clip: 5.0
+
+# Fixed candidate width and asymmetric ranking parameters (Eqs. 3--7)
+candidate_k: 5
+delta_e: 0.50
+delta_p: 0.10
+alpha_e: 0.95
+alpha_p: 0.05
+
+# Joint calibration objective weights (Section II-D)
+lambda_ctc: 1.00
+lambda_rank: 0.20
+lambda_kl: 0.50
+
+# CTC decoding configuration (unchanged across M_FT and M_CAL)
+eval_beam_width: 20
+eval_token_prune: 128
+
+# SenseVoice prompt defaults
+language: "yue"
+text_norm: "woitn"
